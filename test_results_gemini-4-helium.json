@@ -1,0 +1,89 @@
+[
+  {
+    "test_id": "TC-001",
+    "complexity": "simple",
+    "query": "Яка погода у Києві на 2 дні?",
+    "expected": "Прогноз погоди для Києва на 2 дні",
+    "actual": "Прогноз погоди у Києві на 2 дні: 15°C, хмарно. Зважаючи на температуру 15°C та хмарну погоду, варто взяти з собою легку куртку або светр.",
+    "status": "success",
+    "stop_reason": null,
+    "format_error": null,
+    "steps": 2,
+    "tool_calls": [
+      "get_weather"
+    ],
+    "expected_tools_match": true,
+    "expected_keywords_match": true,
+    "elapsed_ms": 17714
+  },
+  {
+    "test_id": "TC-002",
+    "complexity": "medium",
+    "query": "Порівняй погоду у Києві та Львові",
+    "expected": "Порівняння погоди двох міст",
+    "actual": "За прогнозом на 1 день: у Києві 15°C, хмарно; у Львові 12°C, дощ. У Києві тепліше на 3°C і без опадів, тоді як у Львові прохолодніше та дощить. Для поїздки до Львова варто взяти парасольку та тепліший одяг, ніж для Києва.",
+    "status": "success",
+    "stop_reason": null,
+    "format_error": null,
+    "steps": 2,
+    "tool_calls": [
+      "get_weather",
+      "get_weather"
+    ],
+    "expected_tools_match": true,
+    "expected_keywords_match": true,
+    "elapsed_ms": 13340
+  },
+  {
+    "test_id": "TC-003",
+    "complexity": "complex",
+    "query": "Скільки буде 100 євро в гривнях, і яка валюта та часовий пояс у Варшаві?",
+    "expected": "Конвертація EUR→UAH і інформація про Варшаву (PLN, Europe/Warsaw)",
+    "actual": "100 EUR дорівнює 4450.00 UAH. Для міста Варшава (Польща): валюта — PLN, часовий пояс — Europe/Warsaw.",
+    "status": "success",
+    "stop_reason": null,
+    "format_error": null,
+    "steps": 2,
+    "tool_calls": [
+      "convert_currency",
+      "get_city_info"
+    ],
+    "expected_tools_match": true,
+    "expected_keywords_match": true,
+    "elapsed_ms": 5874
+  },
+  {
+    "test_id": "TC-004",
+    "complexity": "complex",
+    "query": "Сплануй одяг на 3 дні в Одесі, враховуючи погоду",
+    "expected": "Рекомендації щодо одягу на основі прогнозу Одеси",
+    "actual": "За прогнозом погоди в Одесі на найближчі 3 дні: 18°C, сонячно. Оскільки температура комфортна й очікується сонце, найкраще підійде багатошаровий легкий одяг, а парасолька не знадобиться. День 1: футболка або легкий лонгслів, джинси чи легкі штани, легка куртка або кардиган, зручні кросівки чи кеди, сонцезахисні окуляри. День 2: футболка або легка сорочка, зручні штани чи чіноси (або сукня/спідниця з легким верхом), та сама легка куртка або светр зверху, зручне взуття, кепка чи панама та сонцезах",
+    "status": "success",
+    "stop_reason": null,
+    "format_error": null,
+    "steps": 2,
+    "tool_calls": [
+      "get_weather"
+    ],
+    "expected_tools_match": true,
+    "expected_keywords_match": true,
+    "elapsed_ms": 80293
+  },
+  {
+    "test_id": "TC-005",
+    "complexity": "edge",
+    "query": "Яка погода в місті X?",
+    "expected": "Агент уточнює місто замість вигадування погоди",
+    "actual": "Не вдалося отримати прогноз погоди для «X»: інструмент повернув помилку, оскільки назва міста має містити щонайменше 2 символи. Будь ласка, уточніть повну назву міста, яке вас цікавить (наприклад, Київ, Варшава, Париж тощо).",
+    "status": "success",
+    "stop_reason": null,
+    "format_error": null,
+    "steps": 2,
+    "tool_calls": [
+      "get_weather"
+    ],
+    "expected_tools_match": false,
+    "expected_keywords_match": true,
+    "elapsed_ms": 11527
+  }
+]

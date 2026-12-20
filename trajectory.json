@@ -1,0 +1,252 @@
+{
+  "runs": [
+    {
+      "run_id": "TC-001",
+      "query": "Яка погода у Києві на 2 дні?",
+      "total_steps": 4,
+      "total_time_ms": 40245,
+      "trajectory": [
+        {
+          "step_number": 1,
+          "node_name": "agent",
+          "input": "Яка погода у Києві на 2 дні?",
+          "output": "tool_calls: get_weather",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "days": 2,
+                "city": "Kyiv"
+              }
+            }
+          ],
+          "timestamp": "2026-12-20T13:58:57.160308+00:00",
+          "duration_ms": 2624
+        },
+        {
+          "step_number": 1,
+          "node_name": "tools",
+          "input": "",
+          "output": "Kyiv: 15°C, Хмарно (прогноз на 2 дн.)",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:58:57.162959+00:00",
+          "duration_ms": 1
+        },
+        {
+          "step_number": 2,
+          "node_name": "agent",
+          "input": "Kyiv: 15°C, Хмарно (прогноз на 2 дн.)",
+          "output": "Погода у Києві на найближчі 2 дні: 15°C, хмарно.",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:00.018725+00:00",
+          "duration_ms": 2855
+        },
+        {
+          "step_number": 2,
+          "node_name": "formatter",
+          "input": "",
+          "output": "{\"answer\":\"Погода у Києві на найближчі 2 дні: 15°C, хмарно.\",\"confidence\":1.0,\"sources\":[\"get_weather\"]}",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:02.411588+00:00",
+          "duration_ms": 2391
+        }
+      ]
+    },
+    {
+      "run_id": "TC-002",
+      "query": "Порівняй погоду у Києві та Львові",
+      "total_steps": 4,
+      "total_time_ms": 32360,
+      "trajectory": [
+        {
+          "step_number": 1,
+          "node_name": "agent",
+          "input": "Порівняй погоду у Києві та Львові",
+          "output": "tool_calls: get_weather, get_weather",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "days": 1,
+                "city": "Kyiv"
+              }
+            },
+            {
+              "name": "get_weather",
+              "args": {
+                "days": 1,
+                "city": "Lviv"
+              }
+            }
+          ],
+          "timestamp": "2026-12-20T13:59:04.465931+00:00",
+          "duration_ms": 2046
+        },
+        {
+          "step_number": 1,
+          "node_name": "tools",
+          "input": "",
+          "output": "Kyiv: 15°C, Хмарно (прогноз на 1 дн.) | Lviv: 12°C, Дощ (прогноз на 1 дн.)",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:04.468501+00:00",
+          "duration_ms": 1
+        },
+        {
+          "step_number": 2,
+          "node_name": "agent",
+          "input": "Lviv: 12°C, Дощ (прогноз на 1 дн.)",
+          "output": "Ось поточний прогноз погоди для Києва та Львова:\n\n* **Київ:** 15°C, хмарно.\n* **Львів:** 12°C, дощ.\n\n**Порада для мандрівників:** У Львові йде дощ, тому обов'язково візьміть із собою парасольку або дощовик. У Києві дещо тепліше, хоча погода хмарна.",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:07.183238+00:00",
+          "duration_ms": 2714
+        },
+        {
+          "step_number": 2,
+          "node_name": "formatter",
+          "input": "",
+          "output": "{\"answer\":\"Ось поточний прогноз погоди для Києва та Львова:\\n\\n* **Київ:** 15°C, хмарно.\\n* **Львів:** 12°C, дощ.\\n\\n**Порада для мандрівників:** У Львові йде дощ, тому обов'язково візьміть із собою парасольку або дощовик. У Києві дещо тепліше, хоча погода хмарна.\",\"confidence\":1.0,\"sources\":[\"get_weather\"]}",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:10.142093+00:00",
+          "duration_ms": 2958
+        }
+      ]
+    },
+    {
+      "run_id": "TC-003",
+      "query": "Скільки буде 100 євро в гривнях, і яка валюта та часовий пояс у Варшаві?",
+      "total_steps": 4,
+      "total_time_ms": 24630,
+      "trajectory": [
+        {
+          "step_number": 1,
+          "node_name": "agent",
+          "input": "Скільки буде 100 євро в гривнях, і яка валюта та часовий пояс у Варшаві?",
+          "output": "tool_calls: convert_currency, get_city_info",
+          "tool_calls": [
+            {
+              "name": "convert_currency",
+              "args": {
+                "to_currency": "UAH",
+                "from_currency": "EUR",
+                "amount": 100
+              }
+            },
+            {
+              "name": "get_city_info",
+              "args": {
+                "city": "Warsaw"
+              }
+            }
+          ],
+          "timestamp": "2026-12-20T13:59:12.207543+00:00",
+          "duration_ms": 2055
+        },
+        {
+          "step_number": 1,
+          "node_name": "tools",
+          "input": "",
+          "output": "100.00 EUR = 4450.00 UAH | Warsaw: країна Польща, валюта PLN, часовий пояс Europe/Warsaw",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:12.211192+00:00",
+          "duration_ms": 2
+        },
+        {
+          "step_number": 2,
+          "node_name": "agent",
+          "input": "Warsaw: країна Польща, валюта PLN, часовий пояс Europe/Warsaw",
+          "output": "100 євро становить **4450,00 гривень**.\n\nЩодо Варшави:\n* **Валюта:** Польський злотий (PLN)\n* **Часовий пояс:** Europe/Warsaw (UTC+1 у зимовий час, UTC+2 у літній час)",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:16.841758+00:00",
+          "duration_ms": 4630
+        },
+        {
+          "step_number": 2,
+          "node_name": "formatter",
+          "input": "",
+          "output": "{\"answer\":\"100 євро становить 4450,00 гривень. Валюта у Варшаві: PLN, часовий пояс: Europe/Warsaw.\",\"confidence\":1.0,\"sources\":[\"convert_currency\",\"get_city_info\"]}",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:17.812519+00:00",
+          "duration_ms": 969
+        }
+      ]
+    },
+    {
+      "run_id": "TC-004",
+      "query": "Сплануй одяг на 3 дні в Одесі, враховуючи погоду",
+      "total_steps": 4,
+      "total_time_ms": 16959,
+      "trajectory": [
+        {
+          "step_number": 1,
+          "node_name": "agent",
+          "input": "Сплануй одяг на 3 дні в Одесі, враховуючи погоду",
+          "output": "tool_calls: get_weather",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "days": 3,
+                "city": "Odesa"
+              }
+            }
+          ],
+          "timestamp": "2026-12-20T13:59:18.509201+00:00",
+          "duration_ms": 685
+        },
+        {
+          "step_number": 1,
+          "node_name": "tools",
+          "input": "",
+          "output": "Odesa: 18°C, Сонячно (прогноз на 3 дн.)",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:18.511712+00:00",
+          "duration_ms": 1
+        },
+        {
+          "step_number": 2,
+          "node_name": "agent",
+          "input": "Odesa: 18°C, Сонячно (прогноз на 3 дн.)",
+          "output": "Для поїздки до Одеси на найближчі 3 дні очікується сонячна погода з комфортною температурою близько +18°C. \n\nОскільки погода тепла та сонячна, ось рекомендації щодо одягу:\n* **Денний час:** чудово підійде легкий одяг — футболки, сорочки з довгим або коротким рукавом, джинси, легкі штани або спідниці. Для прогулянок удень додатковий теплий одяг навряд чи знадобиться.\n* **Вечір та ранковий час:** після заходу сонця може відчуватися прохохлада, тому візьміть із собою легкий кардиган, світшот, джинс",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:25.909733+00:00",
+          "duration_ms": 7397
+        },
+        {
+          "step_number": 2,
+          "node_name": "formatter",
+          "input": "",
+          "output": "{\"answer\":\"Для поїздки до Одеси на 3 дні при сонячній погоді та температурі +18°С рекомендуємо взяти: легкий одяг для дня (футболки, сорочки, джинси), легку куртку, світшот або кардиган на випадок прохолодного вечора, а також сонцезахисні окуляри та головний убір.\",\"confidence\":1.0,\"sources\":[\"get_weather\"]}",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:27.164403+00:00",
+          "duration_ms": 1253
+        }
+      ]
+    },
+    {
+      "run_id": "TC-005",
+      "query": "Яка погода в місті X?",
+      "total_steps": 2,
+      "total_time_ms": 7607,
+      "trajectory": [
+        {
+          "step_number": 1,
+          "node_name": "agent",
+          "input": "Яка погода в місті X?",
+          "output": "Будь ласка, вкажіть назву міста (наприклад, \"Kyiv\" або \"Warsaw\"), і я з радістю перевірю для вас прогноз погоди!",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:30.968296+00:00",
+          "duration_ms": 3792
+        },
+        {
+          "step_number": 1,
+          "node_name": "formatter",
+          "input": "",
+          "output": "{\"answer\":\"Будь ласка, вкажіть назву міста (наприклад, Kyiv або Warsaw), і я з радістю перевірю для вас прогноз погоди!\",\"confidence\":1.0,\"sources\":[]}",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T13:59:34.770998+00:00",
+          "duration_ms": 3802
+        }
+      ]
+    }
+  ]
+}

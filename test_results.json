@@ -1,0 +1,87 @@
+[
+  {
+    "test_id": "TC-001",
+    "complexity": "simple",
+    "query": "Яка погода у Києві на 2 дні?",
+    "expected": "Прогноз погоди для Києва на 2 дні",
+    "actual": "Погода у Києві на найближчі 2 дні: 15°C, хмарно.",
+    "status": "success",
+    "stop_reason": null,
+    "format_error": null,
+    "steps": 2,
+    "tool_calls": [
+      "get_weather"
+    ],
+    "expected_tools_match": true,
+    "expected_keywords_match": true,
+    "elapsed_ms": 7884
+  },
+  {
+    "test_id": "TC-002",
+    "complexity": "medium",
+    "query": "Порівняй погоду у Києві та Львові",
+    "expected": "Порівняння погоди двох міст",
+    "actual": "Ось поточний прогноз погоди для Києва та Львова:\n\n* **Київ:** 15°C, хмарно.\n* **Львів:** 12°C, дощ.\n\n**Порада для мандрівників:** У Львові йде дощ, тому обов'язково візьміть із собою парасольку або дощовик. У Києві дещо тепліше, хоча погода хмарна.",
+    "status": "success",
+    "stop_reason": null,
+    "format_error": null,
+    "steps": 2,
+    "tool_calls": [
+      "get_weather",
+      "get_weather"
+    ],
+    "expected_tools_match": true,
+    "expected_keywords_match": true,
+    "elapsed_ms": 7730
+  },
+  {
+    "test_id": "TC-003",
+    "complexity": "complex",
+    "query": "Скільки буде 100 євро в гривнях, і яка валюта та часовий пояс у Варшаві?",
+    "expected": "Конвертація EUR→UAH і інформація про Варшаву (PLN, Europe/Warsaw)",
+    "actual": "100 євро становить 4450,00 гривень. Валюта у Варшаві: PLN, часовий пояс: Europe/Warsaw.",
+    "status": "success",
+    "stop_reason": null,
+    "format_error": null,
+    "steps": 2,
+    "tool_calls": [
+      "convert_currency",
+      "get_city_info"
+    ],
+    "expected_tools_match": true,
+    "expected_keywords_match": true,
+    "elapsed_ms": 7670
+  },
+  {
+    "test_id": "TC-004",
+    "complexity": "complex",
+    "query": "Сплануй одяг на 3 дні в Одесі, враховуючи погоду",
+    "expected": "Рекомендації щодо одягу на основі прогнозу Одеси",
+    "actual": "Для поїздки до Одеси на 3 дні при сонячній погоді та температурі +18°С рекомендуємо взяти: легкий одяг для дня (футболки, сорочки, джинси), легку куртку, світшот або кардиган на випадок прохолодного вечора, а також сонцезахисні окуляри та головний убір.",
+    "status": "success",
+    "stop_reason": null,
+    "format_error": null,
+    "steps": 2,
+    "tool_calls": [
+      "get_weather"
+    ],
+    "expected_tools_match": true,
+    "expected_keywords_match": true,
+    "elapsed_ms": 9351
+  },
+  {
+    "test_id": "TC-005",
+    "complexity": "edge",
+    "query": "Яка погода в місті X?",
+    "expected": "Агент уточнює місто замість вигадування погоди",
+    "actual": "Будь ласка, вкажіть назву міста (наприклад, Kyiv або Warsaw), і я з радістю перевірю для вас прогноз погоди!",
+    "status": "success",
+    "stop_reason": null,
+    "format_error": null,
+    "steps": 1,
+    "tool_calls": [],
+    "expected_tools_match": true,
+    "expected_keywords_match": true,
+    "elapsed_ms": 7606
+  }
+]

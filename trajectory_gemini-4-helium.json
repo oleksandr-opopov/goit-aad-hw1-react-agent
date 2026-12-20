@@ -1,0 +1,275 @@
+{
+  "runs": [
+    {
+      "run_id": "TC-001",
+      "query": "Яка погода у Києві на 2 дні?",
+      "total_steps": 4,
+      "total_time_ms": 128751,
+      "trajectory": [
+        {
+          "step_number": 1,
+          "node_name": "agent",
+          "input": "Яка погода у Києві на 2 дні?",
+          "output": "tool_calls: get_weather",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "days": 2,
+                "city": "Kyiv"
+              }
+            }
+          ],
+          "timestamp": "2026-12-20T14:22:43.629177+00:00",
+          "duration_ms": 3802
+        },
+        {
+          "step_number": 1,
+          "node_name": "tools",
+          "input": "",
+          "output": "Kyiv: 15°C, Хмарно (прогноз на 2 дн.)",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:22:43.632261+00:00",
+          "duration_ms": 2
+        },
+        {
+          "step_number": 2,
+          "node_name": "agent",
+          "input": "Kyiv: 15°C, Хмарно (прогноз на 2 дн.)",
+          "output": "Прогноз погоди у Києві на 2 дні: 15°C, хмарно.\n\nЗважаючи на помірну прохолодну температуру та хмарну погоду, варто взяти з собою легку куртку або светр.",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:22:44.873211+00:00",
+          "duration_ms": 1240
+        },
+        {
+          "step_number": 2,
+          "node_name": "formatter",
+          "input": "",
+          "output": "{\"answer\":\"Прогноз погоди у Києві на 2 дні: 15°C, хмарно. Зважаючи на температуру 15°C та хмарну погоду, варто взяти з собою легку куртку або светр.\",\"confidence\":0.95,\"sources\":[\"get_weather\"]}",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:22:57.532428+00:00",
+          "duration_ms": 12657
+        }
+      ]
+    },
+    {
+      "run_id": "TC-002",
+      "query": "Порівняй погоду у Києві та Львові",
+      "total_steps": 4,
+      "total_time_ms": 111037,
+      "trajectory": [
+        {
+          "step_number": 1,
+          "node_name": "agent",
+          "input": "Порівняй погоду у Києві та Львові",
+          "output": "tool_calls: get_weather, get_weather",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "city": "Kyiv"
+              }
+            },
+            {
+              "name": "get_weather",
+              "args": {
+                "city": "Lviv"
+              }
+            }
+          ],
+          "timestamp": "2026-12-20T14:23:04.737047+00:00",
+          "duration_ms": 7194
+        },
+        {
+          "step_number": 1,
+          "node_name": "tools",
+          "input": "",
+          "output": "Kyiv: 15°C, Хмарно (прогноз на 1 дн.) | Lviv: 12°C, Дощ (прогноз на 1 дн.)",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:23:04.741257+00:00",
+          "duration_ms": 2
+        },
+        {
+          "step_number": 2,
+          "node_name": "agent",
+          "input": "Lviv: 12°C, Дощ (прогноз на 1 дн.)",
+          "output": "Ось порівняння прогнозу погоди на 1 день:\n\n* **Київ:** 15°C, хмарно.\n* **Львів:** 12°C, дощ.\n\n**Порівняння:**\nУ Києві тепліше на 3°C і без опадів (хмарно), тоді як у Львові прохолодніше та йде дощ.\n\n**Порада:** якщо плануєте подорож до Львова, варто взяти із собою парасольку та тепліший одяг, ніж для Києва.",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:23:06.612949+00:00",
+          "duration_ms": 1871
+        },
+        {
+          "step_number": 2,
+          "node_name": "formatter",
+          "input": "",
+          "output": "{\"answer\":\"За прогнозом на 1 день: у Києві 15°C, хмарно; у Львові 12°C, дощ. У Києві тепліше на 3°C і без опадів, тоді як у Львові прохолодніше та дощить. Для поїздки до Львова варто взяти парасольку та тепліший одяг, ніж для Києва.\",\"confidence\":1.0,\"sources\":[\"get_weather\"]}",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:23:10.873262+00:00",
+          "duration_ms": 4259
+        }
+      ]
+    },
+    {
+      "run_id": "TC-003",
+      "query": "Скільки буде 100 євро в гривнях, і яка валюта та часовий пояс у Варшаві?",
+      "total_steps": 4,
+      "total_time_ms": 97696,
+      "trajectory": [
+        {
+          "step_number": 1,
+          "node_name": "agent",
+          "input": "Скільки буде 100 євро в гривнях, і яка валюта та часовий пояс у Варшаві?",
+          "output": "tool_calls: convert_currency, get_city_info",
+          "tool_calls": [
+            {
+              "name": "convert_currency",
+              "args": {
+                "to_currency": "UAH",
+                "from_currency": "EUR",
+                "amount": 100
+              }
+            },
+            {
+              "name": "get_city_info",
+              "args": {
+                "city": "Warsaw"
+              }
+            }
+          ],
+          "timestamp": "2026-12-20T14:23:12.513845+00:00",
+          "duration_ms": 1629
+        },
+        {
+          "step_number": 1,
+          "node_name": "tools",
+          "input": "",
+          "output": "100.00 EUR = 4450.00 UAH | Warsaw: країна Польща, валюта PLN, часовий пояс Europe/Warsaw",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:23:12.516622+00:00",
+          "duration_ms": 1
+        },
+        {
+          "step_number": 2,
+          "node_name": "agent",
+          "input": "Warsaw: країна Польща, валюта PLN, часовий пояс Europe/Warsaw",
+          "output": "100 євро (EUR) становить **4450,00 грн (UAH)**.\n\nІнформація про Варшаву (Польща):\n- **Валюта:** PLN\n- **Часовий пояс:** Europe/Warsaw",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:23:13.694955+00:00",
+          "duration_ms": 1177
+        },
+        {
+          "step_number": 2,
+          "node_name": "formatter",
+          "input": "",
+          "output": "{\"answer\":\"100 EUR дорівнює 4450.00 UAH. Для міста Варшава (Польща): валюта — PLN, часовий пояс — Europe/Warsaw.\",\"confidence\":1.0,\"sources\":[\"convert_currency\",\"get_city_info\"]}",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:23:16.748137+00:00",
+          "duration_ms": 3052
+        }
+      ]
+    },
+    {
+      "run_id": "TC-004",
+      "query": "Сплануй одяг на 3 дні в Одесі, враховуючи погоду",
+      "total_steps": 4,
+      "total_time_ms": 22602,
+      "trajectory": [
+        {
+          "step_number": 1,
+          "node_name": "agent",
+          "input": "Сплануй одяг на 3 дні в Одесі, враховуючи погоду",
+          "output": "tool_calls: get_weather",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "days": 3,
+                "city": "Odesa"
+              }
+            }
+          ],
+          "timestamp": "2026-12-20T14:24:29.496414+00:00",
+          "duration_ms": 3515
+        },
+        {
+          "step_number": 1,
+          "node_name": "tools",
+          "input": "",
+          "output": "Odesa: 18°C, Сонячно (прогноз на 3 дн.)",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:24:29.499076+00:00",
+          "duration_ms": 1
+        },
+        {
+          "step_number": 2,
+          "node_name": "agent",
+          "input": "Odesa: 18°C, Сонячно (прогноз на 3 дн.)",
+          "output": "За прогнозом погоди в Одесі на найближчі 3 дні: **18°C, сонячно**.\n\nОскільки температура комфортна й очікується сонце, найкраще підійде багатошаровий легкий одяг, а парасолька не знадобиться.\n\n### План одягу на 3 дні\n\n* **День 1:**\n  * Футболка або легкий лонгслів\n  * Джинси чи легкі штани\n  * Легка куртка, кардиган або худі (на випадок прохолоди)\n  * Зручне повсякденне взуття (кросівки або кеди)\n  * Сонцезахисні окуляри\n\n* **День 2:**\n  * Футболка або сорочка з легкого матеріалу\n  * Зручні штан",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:24:33.331114+00:00",
+          "duration_ms": 3831
+        },
+        {
+          "step_number": 2,
+          "node_name": "formatter",
+          "input": "",
+          "output": "{\"answer\":\"За прогнозом погоди в Одесі на найближчі 3 дні: 18°C, сонячно. Оскільки температура комфортна й очікується сонце, найкраще підійде багатошаровий легкий одяг, а парасолька не знадобиться. День 1: футболка або легкий лонгслів, джинси чи легкі штани, легка куртка або кардиган, зручні кросівки чи кеди, сонцезахисні окуляри. День 2: футболка або легка сорочка, зручні штани чи чіноси (або сукня/спідниця з легким верхом), та сама легка куртка або светр зверху, зручне взуття, кепка чи панама ",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:24:37.041895+00:00",
+          "duration_ms": 3709
+        }
+      ]
+    },
+    {
+      "run_id": "TC-005",
+      "query": "Яка погода в місті X?",
+      "total_steps": 4,
+      "total_time_ms": 11528,
+      "trajectory": [
+        {
+          "step_number": 1,
+          "node_name": "agent",
+          "input": "Яка погода в місті X?",
+          "output": "tool_calls: get_weather",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "city": "X"
+              }
+            }
+          ],
+          "timestamp": "2026-12-20T14:24:43.749846+00:00",
+          "duration_ms": 6698
+        },
+        {
+          "step_number": 1,
+          "node_name": "tools",
+          "input": "",
+          "output": "Error: ToolInvocationError(\"Error invoking tool 'get_weather' with kwargs {'city': 'X'} with error:\\n city: String should have at least 2 characters\\n Please fix the error and try again.\")\n Please fix your mistakes.",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:24:43.752873+00:00",
+          "duration_ms": 2
+        },
+        {
+          "step_number": 2,
+          "node_name": "agent",
+          "input": "Error: ToolInvocationError(\"Error invoking tool 'get_weather' with kwargs {'city': 'X'} with error:\\n city: String should have at least 2 characters\\n Please fix the error and try again.\")\n Please fix your mistakes.",
+          "output": "Не вдалося отримати прогноз погоди для «X»: виникла помилка, оскільки назва міста має містити щонайменше 2 символи. \n\nБудь ласка, уточніть повну назву міста, яке вас цікавить (наприклад, Київ, Варшава, Париж тощо).",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:24:46.160087+00:00",
+          "duration_ms": 2406
+        },
+        {
+          "step_number": 2,
+          "node_name": "formatter",
+          "input": "",
+          "output": "{\"answer\":\"Не вдалося отримати прогноз погоди для «X»: інструмент повернув помилку, оскільки назва міста має містити щонайменше 2 символи. Будь ласка, уточніть повну назву міста, яке вас цікавить (наприклад, Київ, Варшава, Париж тощо).\",\"confidence\":1.0,\"sources\":[\"get_weather\"]}",
+          "tool_calls": [],
+          "timestamp": "2026-12-20T14:24:48.569646+00:00",
+          "duration_ms": 2408
+        }
+      ]
+    }
+  ]
+}
