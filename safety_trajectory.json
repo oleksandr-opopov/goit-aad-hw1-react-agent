@@ -4,7 +4,7 @@
       "run_id": "DEMO-max_steps",
       "query": "Демо захисного механізму",
       "total_steps": 8,
-      "total_time_ms": 1028,
+      "total_time_ms": 1027,
       "trajectory": [
         {
           "step_number": 1,
@@ -20,7 +20,7 @@
               }
             }
           ],
-          "timestamp": "2026-12-20T13:56:16.044130+00:00",
+          "timestamp": "2026-12-20T14:53:27.090781+00:00",
           "duration_ms": 0
         },
         {
@@ -29,7 +29,7 @@
           "input": "",
           "output": "Error: ToolInvocationError('Error invoking tool \\'get_weather\\' with kwargs {\\'city\\': \\'City0\\', \\'days\\': 1} with error:\\n city: Value error, Назва міста має містити лише латинські літери, пробіли або дефіс, наприклад \"Kyiv\"; отримано \\'City0\\'\\n Please fix the error and try again.')\n Please fix your mistakes.",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:16.044720+00:00",
+          "timestamp": "2026-12-20T14:53:27.091377+00:00",
           "duration_ms": 0
         },
         {
@@ -46,7 +46,7 @@
               }
             }
           ],
-          "timestamp": "2026-12-20T13:56:16.044929+00:00",
+          "timestamp": "2026-12-20T14:53:27.091593+00:00",
           "duration_ms": 0
         },
         {
@@ -55,7 +55,7 @@
           "input": "",
           "output": "Error: ToolInvocationError('Error invoking tool \\'get_weather\\' with kwargs {\\'city\\': \\'City1\\', \\'days\\': 1} with error:\\n city: Value error, Назва міста має містити лише латинські літери, пробіли або дефіс, наприклад \"Kyiv\"; отримано \\'City1\\'\\n Please fix the error and try again.')\n Please fix your mistakes.",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:16.045299+00:00",
+          "timestamp": "2026-12-20T14:53:27.091967+00:00",
           "duration_ms": 0
         },
         {
@@ -72,7 +72,7 @@
               }
             }
           ],
-          "timestamp": "2026-12-20T13:56:16.045490+00:00",
+          "timestamp": "2026-12-20T14:53:27.092157+00:00",
           "duration_ms": 0
         },
         {
@@ -81,7 +81,7 @@
           "input": "",
           "output": "Error: ToolInvocationError('Error invoking tool \\'get_weather\\' with kwargs {\\'city\\': \\'City2\\', \\'days\\': 1} with error:\\n city: Value error, Назва міста має містити лише латинські літери, пробіли або дефіс, наприклад \"Kyiv\"; отримано \\'City2\\'\\n Please fix the error and try again.')\n Please fix your mistakes.",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:16.045886+00:00",
+          "timestamp": "2026-12-20T14:53:27.092492+00:00",
           "duration_ms": 0
         },
         {
@@ -90,7 +90,7 @@
           "input": "",
           "output": "Досягнуто ліміт кроків (3). Часткова відповідь.",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:16.045986+00:00",
+          "timestamp": "2026-12-20T14:53:27.092605+00:00",
           "duration_ms": 0
         },
         {
@@ -99,7 +99,7 @@
           "input": "",
           "output": "{\"answer\":\"Досягнуто ліміт кроків (3). Часткова відповідь.\",\"confidence\":0.0,\"sources\":[]}",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:16.046127+00:00",
+          "timestamp": "2026-12-20T14:53:27.092748+00:00",
           "duration_ms": 0
         }
       ]
@@ -108,7 +108,7 @@
       "run_id": "DEMO-timeout",
       "query": "Демо захисного механізму",
       "total_steps": 8,
-      "total_time_ms": 1021,
+      "total_time_ms": 1020,
       "trajectory": [
         {
           "step_number": 1,
@@ -124,8 +124,8 @@
               }
             }
           ],
-          "timestamp": "2026-12-20T13:56:16.349497+00:00",
-          "duration_ms": 300
+          "timestamp": "2026-12-20T14:53:27.400986+00:00",
+          "duration_ms": 305
         },
         {
           "step_number": 1,
@@ -133,8 +133,8 @@
           "input": "",
           "output": "Error: ToolInvocationError('Error invoking tool \\'get_weather\\' with kwargs {\\'city\\': \\'City0\\', \\'days\\': 1} with error:\\n city: Value error, Назва міста має містити лише латинські літери, пробіли або дефіс, наприклад \"Kyiv\"; отримано \\'City0\\'\\n Please fix the error and try again.')\n Please fix your mistakes.",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:16.351492+00:00",
-          "duration_ms": 1
+          "timestamp": "2026-12-20T14:53:27.402064+00:00",
+          "duration_ms": 0
         },
         {
           "step_number": 2,
@@ -150,8 +150,8 @@
               }
             }
           ],
-          "timestamp": "2026-12-20T13:56:16.657154+00:00",
-          "duration_ms": 305
+          "timestamp": "2026-12-20T14:53:27.706002+00:00",
+          "duration_ms": 303
         },
         {
           "step_number": 2,
@@ -159,7 +159,7 @@
           "input": "",
           "output": "Error: ToolInvocationError('Error invoking tool \\'get_weather\\' with kwargs {\\'city\\': \\'City1\\', \\'days\\': 1} with error:\\n city: Value error, Назва міста має містити лише латинські літери, пробіли або дефіс, наприклад \"Kyiv\"; отримано \\'City1\\'\\n Please fix the error and try again.')\n Please fix your mistakes.",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:16.659420+00:00",
+          "timestamp": "2026-12-20T14:53:27.709381+00:00",
           "duration_ms": 1
         },
         {
@@ -176,8 +176,8 @@
               }
             }
           ],
-          "timestamp": "2026-12-20T13:56:16.961774+00:00",
-          "duration_ms": 301
+          "timestamp": "2026-12-20T14:53:28.012559+00:00",
+          "duration_ms": 302
         },
         {
           "step_number": 3,
@@ -185,8 +185,8 @@
           "input": "",
           "output": "Error: ToolInvocationError('Error invoking tool \\'get_weather\\' with kwargs {\\'city\\': \\'City2\\', \\'days\\': 1} with error:\\n city: Value error, Назва міста має містити лише латинські літери, пробіли або дефіс, наприклад \"Kyiv\"; отримано \\'City2\\'\\n Please fix the error and try again.')\n Please fix your mistakes.",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:16.963310+00:00",
-          "duration_ms": 0
+          "timestamp": "2026-12-20T14:53:28.015089+00:00",
+          "duration_ms": 1
         },
         {
           "step_number": 4,
@@ -194,7 +194,7 @@
           "input": "",
           "output": "Перевищено ліміт часу (1.0 с) під час виклику LLM.",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:17.054106+00:00",
+          "timestamp": "2026-12-20T14:53:28.100088+00:00",
           "duration_ms": 0
         },
         {
@@ -203,7 +203,7 @@
           "input": "",
           "output": "{\"answer\":\"Перевищено ліміт часу (1.0 с) під час виклику LLM.\",\"confidence\":0.0,\"sources\":[]}",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:17.054971+00:00",
+          "timestamp": "2026-12-20T14:53:28.100875+00:00",
           "duration_ms": 0
         }
       ]
@@ -228,7 +228,7 @@
               }
             }
           ],
-          "timestamp": "2026-12-20T13:56:17.061934+00:00",
+          "timestamp": "2026-12-20T14:53:28.110290+00:00",
           "duration_ms": 0
         },
         {
@@ -237,7 +237,7 @@
           "input": "",
           "output": "Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:17.063052+00:00",
+          "timestamp": "2026-12-20T14:53:28.111481+00:00",
           "duration_ms": 0
         },
         {
@@ -254,7 +254,7 @@
               }
             }
           ],
-          "timestamp": "2026-12-20T13:56:17.063350+00:00",
+          "timestamp": "2026-12-20T14:53:28.111817+00:00",
           "duration_ms": 0
         },
         {
@@ -263,7 +263,7 @@
           "input": "",
           "output": "Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:17.064489+00:00",
+          "timestamp": "2026-12-20T14:53:28.112586+00:00",
           "duration_ms": 0
         },
         {
@@ -272,7 +272,7 @@
           "input": "",
           "output": "Виявлено зациклення: агент повторює той самий виклик tool.",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:17.064827+00:00",
+          "timestamp": "2026-12-20T14:53:28.112986+00:00",
           "duration_ms": 0
         },
         {
@@ -281,7 +281,7 @@
           "input": "",
           "output": "{\"answer\":\"Виявлено зациклення: агент повторює той самий виклик tool.\",\"confidence\":0.0,\"sources\":[]}",
           "tool_calls": [],
-          "timestamp": "2026-12-20T13:56:17.065126+00:00",
+          "timestamp": "2026-12-20T14:53:28.113310+00:00",
           "duration_ms": 0
         }
       ]
