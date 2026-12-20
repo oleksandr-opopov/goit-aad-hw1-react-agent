@@ -2,7 +2,6 @@
 name = "hw1-react-agent"
 version = "0.1.0"
 description = "ReAct-агент у LangGraph: травел-асистент (ДЗ 1)"
-readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "langgraph>=1.0",
