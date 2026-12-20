@@ -41,6 +41,8 @@ ReAct-агент на LangGraph для планування подорожей: 
    ```bash
    python -m venv .venv && source .venv/bin/activate
    pip install -r requirements.txt
+   # або як пакет з dev-залежностями (pytest):
+   pip install -e ".[dev]"
    ```
 3. Налаштувати `.env` (шаблон у `.env.example`, файл не потрапляє в git):
    ```bash
