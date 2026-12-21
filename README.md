@@ -40,6 +40,17 @@ ReAct-агент на LangGraph для планування подорожей: 
 - **Логи:** `logger.py` пише `trajectory.json` (поля `step_number`, `node_name`, `input`, `output`, `tool_calls`, `timestamp`, `duration_ms`). Текст для кроку з tool call — назви tools, без сирого repr.
 
 ## 4. Інструкція запуску
+Швидкий запуск через скрипти (з директорії `hw1_react_agent/`, після кроку 1 нижче):
+```bash
+bash scripts/setup.sh          # .venv (Python 3.13), залежності, .env з .env.example
+bash scripts/run.sh test       # офлайн-тести (86 тестів)
+bash scripts/run.sh demo       # демо захисних механізмів → safety_trajectory.json
+bash scripts/run.sh live       # тест-кейси на реальному LLM (LLM_PROVIDER з .env) → test_results.json
+bash scripts/package.sh Прізвище   # архів HW1_<Прізвище>.zip поруч із репозиторієм
+```
+Потрібен Python 3.13: з `python3` 3.15 залежності не встановлюються (немає wheel для `onnxruntime`). Для іншої версії: `PYTHON=python3 bash scripts/setup.sh`.
+
+Ручний варіант:
 1. Клонувати репозиторій і перейти в директорію проєкту:
    ```bash
    git clone https://github.com/oleksandr-opopov/goit-aad-hw-02.git
@@ -160,6 +171,7 @@ ReAct-агент на LangGraph для планування подорожей: 
   - Mock-дані замість реальних API для локальної перевірки ємуляції відповідей від LLM.
 
 ## 8. Структура файлів (директорія `hw1_react_agent/`)
+- `scripts/` — `setup.sh` (середовище), `run.sh` (test / demo / live), `package.sh` (архів здачі)
 - `tools.py` — Pydantic-схеми, валідатори та tools
 - `agent.py` — LangGraph граф, `FinalAnswer`, `run_agent`, `make_llm`, дедлайн на виклик LLM
 - `safety.py` — `SafetyConfig` (Pydantic), `call_key`, `is_loop`, `is_timed_out`
